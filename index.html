@@ -530,7 +530,7 @@
     .instructors-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 28px;
     }
 
     .instructor-card {
@@ -538,36 +538,88 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 36px 28px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(37, 99, 235, 0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
     }
 
-    .instructor-avatar {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      background: var(--gradient);
-      margin: 0 auto 20px;
+    .instructor-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(37, 99, 235, 0.12);
+    }
+
+    .instructor-photo-wrap {
+      position: relative;
+      padding: 32px 28px 0;
       display: flex;
-      align-items: center;
       justify-content: center;
-      font-size: 2rem;
+    }
+
+    .instructor-photo {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #ffffff;
+      box-shadow: 0 8px 28px rgba(37, 99, 235, 0.18);
+    }
+
+    .gold-badge {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(36px);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #78350f;
+      font-size: 0.7rem;
       font-weight: 700;
+      border-radius: 100px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      white-space: nowrap;
+    }
+
+    .instructor-body {
+      padding: 20px 28px 32px;
     }
 
     .instructor-card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 4px;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
     }
 
     .instructor-role {
       color: var(--accent-light);
       font-size: 0.85rem;
-      margin-bottom: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
     }
 
-    .instructor-card p {
+    .instructor-bio {
       color: var(--text-muted);
       font-size: 0.875rem;
+      line-height: 1.75;
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .instructor-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .instructor-tag {
+      padding: 4px 10px;
+      background: rgba(37, 99, 235, 0.08);
+      color: var(--accent);
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 600;
     }
 
     /* Testimonials */
@@ -830,7 +882,7 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#features">课程特色</a></li>
         <li><a href="#curriculum">课程大纲</a></li>
-        <li><a href="#instructors">讲师团队</a></li>
+        <li><a href="#instructors">金牌教师</a></li>
         <li><a href="#pricing">报名价格</a></li>
         <li><a href="learn.html">立即学习</a></li>
       </ul>
@@ -1071,29 +1123,82 @@ app = <span class="function">FastAPI</span>()
   <section id="instructors">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Team</span>
-        <h2>讲师团队</h2>
-        <p>来自一线互联网公司的 AI 与工程专家</p>
+        <span class="section-tag">Gold Teachers</span>
+        <h2>金牌教师团队</h2>
+        <p>三位一线实战导师亲自授课，手把手带你从零到独立开发</p>
       </div>
       <div class="instructors-grid">
-        <div class="instructor-card">
-          <div class="instructor-avatar">李</div>
-          <h3>李明远</h3>
-          <div class="instructor-role">课程主理人 · 前字节工程师</div>
-          <p>10 年全栈开发经验，Cursor 早期用户，帮助 2000+ 开发者转型 AI 编程。</p>
-        </div>
-        <div class="instructor-card">
-          <div class="instructor-avatar">王</div>
-          <h3>王诗雨</h3>
-          <div class="instructor-role">AI 工程专家 · 开源贡献者</div>
-          <p>专注 LLM 应用开发，GitHub 10k+ Stars 项目维护者，Prompt 工程畅销书作者。</p>
-        </div>
-        <div class="instructor-card">
-          <div class="instructor-avatar">张</div>
-          <h3>张浩然</h3>
-          <div class="instructor-role">产品导师 · 连续创业者</div>
-          <p>3 次创业经历，擅长将 AI 能力产品化，指导学员完成从想法到上线的完整闭环。</p>
-        </div>
+        <article class="instructor-card">
+          <div class="instructor-photo-wrap">
+            <img
+              class="instructor-photo"
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=256&h=256&fit=crop&crop=face"
+              alt="李明远老师照片"
+              loading="lazy"
+            >
+            <span class="gold-badge">🏅 金牌教师</span>
+          </div>
+          <div class="instructor-body">
+            <h3>李明远</h3>
+            <div class="instructor-role">课程主理人 · 前字节跳动高级工程师</div>
+            <p class="instructor-bio">
+              清华大学计算机硕士，10 年全栈开发经验。曾是字节跳动核心业务线 Tech Lead，Cursor 国内首批深度用户。擅长用 AI 工具将开发效率提升 10 倍，已帮助 2000+ 零基础学员成功转型 AI 编程，学员项目上线率达 85%。
+            </p>
+            <div class="instructor-tags">
+              <span class="instructor-tag">全栈开发</span>
+              <span class="instructor-tag">Cursor 实战</span>
+              <span class="instructor-tag">项目辅导</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="instructor-card">
+          <div class="instructor-photo-wrap">
+            <img
+              class="instructor-photo"
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=256&h=256&fit=crop&crop=face"
+              alt="王诗雨老师照片"
+              loading="lazy"
+            >
+            <span class="gold-badge">🏅 金牌教师</span>
+          </div>
+          <div class="instructor-body">
+            <h3>王诗雨</h3>
+            <div class="instructor-role">AI 工程专家 · 开源社区核心贡献者</div>
+            <p class="instructor-bio">
+              北京大学人工智能方向博士，专注大语言模型应用开发 6 年。GitHub 10k+ Stars 开源项目维护者，《Prompt 工程实战》畅销书作者。讲课风格清晰易懂，善于把复杂的 AI 概念转化为小白也能上手的方法论。
+            </p>
+            <div class="instructor-tags">
+              <span class="instructor-tag">Prompt 工程</span>
+              <span class="instructor-tag">LLM 应用</span>
+              <span class="instructor-tag">开源实战</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="instructor-card">
+          <div class="instructor-photo-wrap">
+            <img
+              class="instructor-photo"
+              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=256&h=256&fit=crop&crop=face"
+              alt="张浩然老师照片"
+              loading="lazy"
+            >
+            <span class="gold-badge">🏅 金牌教师</span>
+          </div>
+          <div class="instructor-body">
+            <h3>张浩然</h3>
+            <div class="instructor-role">产品导师 · 连续创业者 · 前腾讯产品总监</div>
+            <p class="instructor-bio">
+              浙江大学 MBA，3 次创业经历，2 次成功退出。曾任腾讯产品总监，主导过多款千万级用户产品。擅长将 AI 能力产品化，帮助学员把课程项目变成真正能上线的 Side Project，已有 50+ 学员项目获得融资或商业化收入。
+            </p>
+            <div class="instructor-tags">
+              <span class="instructor-tag">产品设计</span>
+              <span class="instructor-tag">商业落地</span>
+              <span class="instructor-tag">创业指导</span>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
