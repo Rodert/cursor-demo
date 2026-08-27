@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>预览学习 — 小白 AI 编程实战课</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fbff;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --border: rgba(37, 99, 235, 0.12);
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-light: #3b82f6;
+      --accent-glow: rgba(37, 99, 235, 0.28);
+      --cyan: #0ea5e9;
+      --green: #059669;
+      --gradient: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #60a5fa 100%);
+      --radius: 12px;
+      --radius-lg: 20px;
+      --sidebar-w: 300px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .app {
+      display: grid;
+      grid-template-rows: 64px 1fr;
+      height: 100%;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      z-index: 10;
+    }
+
+    .header-left, .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--gradient);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .crumb {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .crumb span { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: white;
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: rgba(37, 99, 235, 0.06);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) 1fr;
+      min-height: 0;
+    }
+
+    aside {
+      border-right: 1px solid var(--border);
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .aside-head {
+      padding: 20px 18px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .aside-head h2 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: rgba(37, 99, 235, 0.08);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .progress-bar span {
+      display: block;
+      height: 100%;
+      width: 25%;
+      background: var(--gradient);
+      border-radius: 100px;
+      transition: width 0.3s;
+    }
+
+    .lesson-list {
+      overflow-y: auto;
+      padding: 12px 10px 20px;
+      flex: 1;
+    }
+
+    .chapter {
+      margin-bottom: 8px;
+    }
+
+    .chapter-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 10px 10px 6px;
+    }
+
+    .lesson {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-family: inherit;
+      margin-bottom: 4px;
+    }
+
+    .lesson:hover {
+      background: rgba(37, 99, 235, 0.05);
+    }
+
+    .lesson.active {
+      background: rgba(37, 99, 235, 0.1);
+      border-color: rgba(37, 99, 235, 0.28);
+    }
+
+    .lesson.locked {
+      opacity: 0.55;
+    }
+
+    .lesson-status {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      margin-top: 1px;
+      background: rgba(37, 99, 235, 0.08);
+    }
+
+    .lesson.preview .lesson-status { background: rgba(5, 150, 105, 0.12); color: var(--green); }
+    .lesson.locked .lesson-status { background: rgba(37, 99, 235, 0.06); }
+
+    .lesson-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: block;
+    }
+
+    .lesson-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .preview-tag {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.65rem;
+      padding: 1px 6px;
+      border-radius: 100px;
+      background: rgba(5, 150, 105, 0.1);
+      color: var(--green);
+      vertical-align: middle;
+    }
+
+    main {
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    .player-wrap {
+      padding: 24px 32px 40px;
+      max-width: 980px;
+    }
+
+    .video-stage {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 32px rgba(37, 99, 235, 0.08);
+    }
+
+    .video-screen {
+      aspect-ratio: 16 / 9;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(37, 99, 235, 0.12), transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(96, 165, 250, 0.15), transparent 45%),
+        #eff6ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      position: relative;
+    }
+
+    .play-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: none;
+      background: var(--gradient);
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: 0 8px 32px var(--accent-glow);
+    }
+
+    .video-caption {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .video-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .time-track {
+      flex: 1;
+      height: 4px;
+      background: rgba(37, 99, 235, 0.12);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .time-track span {
+      display: block;
+      width: 18%;
+      height: 100%;
+      background: var(--accent-light);
+    }
+
+    .lesson-body h1 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .lesson-body .meta {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: rgba(5, 150, 105, 0.08);
+      color: var(--green);
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    .prose p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .prose h3 {
+      font-size: 1.05rem;
+      margin: 24px 0 10px;
+    }
+
+    .prose ul {
+      margin: 0 0 16px 20px;
+      color: var(--text-muted);
+    }
+
+    .prose li { margin-bottom: 6px; }
+
+    .code-block {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      font-family: 'Inter', 'SF Mono', monospace;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin: 16px 0 24px;
+      color: #334155;
+    }
+
+    .code-block .comment { color: #6b7280; }
+    .code-block .keyword { color: #2563eb; }
+    .code-block .string { color: #34d399; }
+    .code-block .fn { color: #60a5fa; }
+
+    .tip {
+      background: rgba(37, 99, 235, 0.06);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      font-size: 0.9rem;
+      margin: 20px 0;
+    }
+
+    .lesson-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .locked-panel {
+      text-align: center;
+      padding: 64px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .locked-panel h2 { margin: 16px 0 10px; }
+    .locked-panel p {
+      color: var(--text-muted);
+      max-width: 420px;
+      margin: 0 auto 24px;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.25);
+      z-index: 15;
+    }
+
+    @media (max-width: 900px) {
+      body { overflow: auto; }
+      .app { height: auto; min-height: 100%; grid-template-rows: 64px auto; }
+      .layout { grid-template-columns: 1fr; }
+      aside {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        bottom: 0;
+        width: min(86vw, 320px);
+        z-index: 20;
+        transform: translateX(-100%);
+        transition: transform 0.25s;
+      }
+      aside.open { transform: translateX(0); }
+      .overlay.open { display: block; }
+      .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .crumb { display: none; }
+      .player-wrap { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="header-left">
+        <button class="menu-btn" id="menuBtn" aria-label="打开课程目录">☰</button>
+        <a href="index.html" class="logo">
+          <div class="logo-icon">⚡</div>
+          小白 AI 编程实战课
+        </a>
+        <div class="crumb">预览学习 / <span id="crumbTitle">AI 编程时代：趋势与机遇</span></div>
+      </div>
+      <div class="header-right">
+        <a href="index.html" class="btn btn-outline">返回首页</a>
+        <a href="index.html#pricing" class="btn btn-primary">解锁全部课程</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="overlay" id="overlay"></div>
+      <aside id="sidebar">
+        <div class="aside-head">
+          <h2>课程目录</h2>
+          <div class="progress-meta">
+            <span>试学进度</span>
+            <span id="progressText">1 / 4 节可预览</span>
+          </div>
+          <div class="progress-bar"><span id="progressFill"></span></div>
+        </div>
+        <div class="lesson-list" id="lessonList"></div>
+      </aside>
+
+      <main>
+        <div class="player-wrap" id="player"></div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const lessons = [
+      {
+        id: 1,
+        chapter: '第 1 周 · 入门',
+        title: 'AI 编程时代：趋势与机遇',
+        duration: '12:40',
+        preview: true,
+        caption: '本节免费试看 · 12 分 40 秒',
+        html: `
+          <span class="badge">免费试看</span>
+          <h1>AI 编程时代：趋势与机遇</h1>
+          <p class="meta">第 1 周 · 第 1 课 · 李明远</p>
+          <div class="prose">
+            <p>欢迎来到小白 AI 编程实战课。这节课我们先不写代码，而是搞清楚一件事：为什么现在学编程，必须学会和 AI 协作。</p>
+            <h3>你将学会</h3>
+            <ul>
+              <li>AI 编程工具（Cursor、Copilot）能做什么、不能做什么</li>
+              <li>小白最常见的三个误区：把 AI 当搜索、不审代码、一次扔太大需求</li>
+              <li>后面 10 周会用到的学习节奏：先描述 → 再生成 → 再验证</li>
+            </ul>
+            <div class="tip">小白建议：把 AI 当成结对编程的同事，而不是替你交作业的黑盒。你负责提出清晰需求，它负责加速实现。</div>
+            <h3>课堂练习</h3>
+            <p>用一句话描述你想做的第一个小项目，例如：「做一个待办清单，能新增、完成和删除任务」。</p>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        chapter: '第 1 周 · 入门',
+        title: 'Cursor IDE 安装与配置',
+        duration: '15:20',
+        preview: true,
+        caption: '本节免费试看 · 15 分 20 秒',
+        html: `
+          <span class="badge">免费试看</span>
+          <h1>Cursor IDE 安装与配置</h1>
+          <p class="meta">第 1 周 · 第 2 课 · 李明远</p>
+          <div class="prose">
+            <p>Cursor 是这门课的主战场。装好它，后面所有实战都会在同一个窗口里完成：写代码、问 AI、改 bug。</p>
+            <h3>安装清单</h3>
+            <ul>
+              <li>从官网下载 Cursor，完成账号登录</li>
+              <li>打开一个空文件夹作为本课练习目录</li>
+              <li>熟悉 Composer / Chat 两个入口</li>
+            </ul>
+            <h3>推荐起步 Prompt</h3>
+            <div class="code-block"><span class="comment"># 复制到 Cursor 对话框里试试</span>
+请用 Python 写一个最简单的命令行待办清单：
+1. 能添加任务
+2. 能列出任务
+3. 代码要有中文注释，适合零基础阅读</div>
+            <div class="tip">如果生成结果看不懂，直接追问：「用更简单的语言解释这段代码每一行在干什么。」</div>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        chapter: '第 1 周 · 入门',
+        title: '第一个 AI 辅助程序：Hello World',
+        duration: '18:05',
+        preview: true,
+        caption: '本节免费试看 · 18 分 05 秒',
+        html: `
+          <span class="badge">免费试看</span>
+          <h1>第一个 AI 辅助程序：Hello World</h1>
+          <p class="meta">第 1 周 · 第 3 课 · 王诗雨</p>
+          <div class="prose">
+            <p>我们一起用自然语言写出第一个可运行程序。重点不是语法，而是你如何向 AI 下指令、如何检查结果。</p>
+            <div class="code-block"><span class="keyword">def</span> <span class="fn">greet</span>(name):
+    <span class="keyword">return</span> <span class="string">f"你好，{name}！欢迎来到 AI 编程课。"</span>
+
+<span class="keyword">if</span> __name__ == <span class="string">"__main__"</span>:
+    print(greet(<span class="string">"小白"</span>))</div>
+            <h3>三步工作流</h3>
+            <ul>
+              <li>描述目标：我要一个会打招呼的小程序</li>
+              <li>运行验证：终端里看到输出才算完成</li>
+              <li>追问改进：让它支持输入名字、处理空输入</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        chapter: '第 1 周 · 入门',
+        title: 'Git 版本控制基础',
+        duration: '16:10',
+        preview: true,
+        caption: '本节免费试看 · 16 分 10 秒',
+        html: `
+          <span class="badge">免费试看</span>
+          <h1>Git 版本控制基础</h1>
+          <p class="meta">第 1 周 · 第 4 课 · 李明远</p>
+          <div class="prose">
+            <p>AI 写得快，也改得快。没有 Git，你很容易把能跑的版本弄丢。这节课只学最小可用的四个命令。</p>
+            <div class="code-block"><span class="comment"># 保存当前进度的最小流程</span>
+git init
+git add .
+git commit -m <span class="string">"完成 Hello World"</span></div>
+            <div class="tip">试学到这里就结束了。报名后可继续第 2 周：Prompt 工程与 AI 对话技巧。</div>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        chapter: '第 2 周 · Prompt',
+        title: 'Prompt 的基本结构与原则',
+        duration: '20:00',
+        preview: false
+      },
+      {
+        id: 6,
+        chapter: '第 2 周 · Prompt',
+        title: '上下文管理与多轮对话',
+        duration: '17:30',
+        preview: false
+      },
+      {
+        id: 7,
+        chapter: '第 3-4 周 · 后端',
+        title: 'FastAPI 快速入门（AI 辅助）',
+        duration: '22:15',
+        preview: false
+      }
+    ];
+
+    const listEl = document.getElementById('lessonList');
+    const playerEl = document.getElementById('player');
+    const crumbTitle = document.getElementById('crumbTitle');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const previewCount = lessons.filter(l => l.preview).length;
+    let currentId = 1;
+    let previewWatched = 1;
+
+    function renderList() {
+      let html = '';
+      let lastChapter = '';
+      lessons.forEach(lesson => {
+        if (lesson.chapter !== lastChapter) {
+          html += `<div class="chapter-title">${lesson.chapter}</div>`;
+          lastChapter = lesson.chapter;
+        }
+        const state = lesson.id === currentId ? 'active' : '';
+        const kind = lesson.preview ? 'preview' : 'locked';
+        const icon = lesson.preview ? (lesson.id === currentId ? '▶' : '○') : '🔒';
+        html += `
+          <button class="lesson ${state} ${kind}" data-id="${lesson.id}">
+            <span class="lesson-status">${icon}</span>
+            <span>
+              <span class="lesson-name">${lesson.title}${lesson.preview ? '<span class="preview-tag">试看</span>' : ''}</span>
+              <span class="lesson-meta">${lesson.duration}</span>
+            </span>
+          </button>`;
+      });
+      listEl.innerHTML = html;
+    }
+
+    function renderLesson(id) {
+      const lesson = lessons.find(l => l.id === id);
+      currentId = id;
+      crumbTitle.textContent = lesson.title;
+      if (lesson.preview) {
+        previewWatched = Math.max(previewWatched, lessons.filter(l => l.preview && l.id <= id).length);
+        progressFill.style.width = (previewWatched / previewCount * 100) + '%';
+        progressText.textContent = `${previewWatched} / ${previewCount} 节可预览`;
+        const prev = lessons.find(l => l.id === id - 1 && l.preview);
+        const next = lessons.find(l => l.id === id + 1);
+        playerEl.innerHTML = `
+          <div class="video-stage">
+            <div class="video-screen">
+              <button class="play-btn" type="button" aria-label="播放">▶</button>
+              <div class="video-caption">${lesson.caption}</div>
+            </div>
+            <div class="video-bar">
+              <span>00:42</span>
+              <div class="time-track"><span></span></div>
+              <span>${lesson.duration}</span>
+            </div>
+          </div>
+          <article class="lesson-body">${lesson.html}</article>
+          <div class="lesson-nav">
+            <button class="btn btn-outline" ${prev ? '' : 'disabled'} data-go="${prev ? prev.id : ''}">← 上一课</button>
+            <button class="btn btn-primary" data-go="${next ? next.id : ''}">${next && next.preview ? '下一课 →' : '解锁后续课程'}</button>
+          </div>`;
+      } else {
+        playerEl.innerHTML = `
+          <div class="locked-panel">
+            <div style="font-size:2.4rem">🔒</div>
+            <h2>这节课需要报名后解锁</h2>
+            <p>「${lesson.title}」属于正式课内容。现在可免费试看第 1 周全部 4 节，报名后即可学习后续全部课程。</p>
+            <a class="btn btn-primary" href="index.html#pricing">立即报名解锁</a>
+          </div>`;
+      }
+      renderList();
+      closeSidebar();
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+    }
+
+    listEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.lesson');
+      if (btn) renderLesson(Number(btn.dataset.id));
+    });
+
+    playerEl.addEventListener('click', (e) => {
+      const go = e.target.closest('[data-go]');
+      if (!go || !go.dataset.go) return;
+      renderLesson(Number(go.dataset.go));
+    });
+
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('open');
+    });
+    overlay.addEventListener('click', closeSidebar);
+
+    renderLesson(1);
+  </script>
+</body>
+</html>
